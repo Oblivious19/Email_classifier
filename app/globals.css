@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Design tokens — warm editorial light. Paper background, ink text, one
+   confident deep-green accent. Flat surfaces, hairline borders, no gradients.
+   --------------------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #faf7f1;
+  --card: #fffdf9;
+  --ink: #1c1a17;
+  --muted: #6f685e;
+  --line: #e7e1d6;
+  --line-strong: #d8d0c0;
+  --accent: #166e4c;
+  --accent-soft: #e5efe9;
+  --amber: #b45309;
+  --amber-soft: #fdf3e4;
+  --wa: #25d366;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-wa: var(--wa);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(22, 110, 76, 0.18);
+}
+
+/* Serif display headlines. */
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Flat offset shadow for primary elements — the editorial "pressed print" look. */
+.shadow-press {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.shadow-press-sm {
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Editorial underlined link. */
+.link-editorial {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: text-decoration-color 0.2s;
+}
+.link-editorial:hover {
+  text-decoration-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
